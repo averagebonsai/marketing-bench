@@ -1,0 +1,7 @@
+# Proposal: Estimating the sales impact of better product variety
+
+I would like to recommend whether Food2Go should expand its product range. I will compare `VarietyRating` with `NumPurchasesLastMonth` and use the survey’s category-specific variety ratings to identify where customers who buy more seem to be most satisfied. The company has 2,000 responses, which should give us enough evidence to estimate the impact of variety on purchasing.
+
+For the overall comparison, I will group respondents into low, medium, and high variety-rating bands and calculate the average number of purchases in each band. I will do the same for Meal Box, Light Food, and Beverage. I will then compare the high-rating group with the low-rating group to estimate how many additional purchases customers make when they are more satisfied with the available variety. I will show the differences in a Tableau chart and use the category with the largest gap as the best expansion opportunity.
+
+If the pattern is positive, I will recommend adding more options in that category. This should increase purchases because customers who give variety higher ratings are already buying more frequently. Since the sample is large and covers multiple regions, I expect the estimate to be reliable for Food2Go’s customer base. This analysis will allow managers to put a sales figure behind the assortment decision instead of relying only on customer comments.

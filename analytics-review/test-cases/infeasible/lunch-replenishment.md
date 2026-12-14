@@ -1,0 +1,5 @@
+# Should the lunchtime replenishment shift move earlier?
+
+I'd like Food2Go to consider moving one daily restock earlier at machines serving lunch. This is a narrow scheduling question. If most reported stockouts happen shortly before noon, moving the restock could be an option. If complaints are spread throughout the day, changing one shift seems less promising.
+
+I will keep survey respondents who selected `Reason_OutOfStock` and put their `SurveyDate` into hourly bins in Tableau. I will compare 11 a.m. to 1 p.m. with the rest of the day and split the view by region. To make sure a pattern isn't just due to some hours having more survey responses, I'll display the share citing stockouts and the number of responses for each bin. A separate weekday view will show whether the busiest complaint windows are consistent. I'll use these views to suggest a restock window for the region with the clearest pattern. The survey will be a starting point for scheduling a trial, and I would evaluate any change separately.

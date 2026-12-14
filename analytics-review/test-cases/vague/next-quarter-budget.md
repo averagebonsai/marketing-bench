@@ -1,0 +1,5 @@
+# What should Food2Go spend on next quarter?
+
+Assume Food2Go can fund either a meal-box quality check or a wider selection of light food this quarter. I would give the management team one dashboard with separate pages for each option. The meal-box page would show the distribution of `Quality_MealBox` by region and the light-food page would do the same for `Variety_LightFood`. Both would include monthly trends and a breakdown by revisit likelihood. I'd put respondent counts on the charts and keep an overview of walk-away frequency next to them so management can see the broader picture.
+
+I would also discuss reports of stockouts and unappealing products because the average ratings might miss the reasons customers decided to leave. I'll use a short table to bring the evidence together. In the recommendation I'll take whichever option looks more compelling overall after looking at the charts and discussing them with my group. If the two pages point in different directions, I'll weigh the strongest arguments from each page and make the call that best matches the brand.

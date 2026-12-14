@@ -1,0 +1,7 @@
+# Do satisfied customers look more loyal?
+
+I will help Food2Go decide whether satisfaction should be the main focus of its retention work. I plan to build a simple customer health score in Tableau using `QualityRating`, `VarietyRating`, and `LikelihoodRevisit`. Each component will run from 1 to 5. For revisit likelihood I'll code Very Unlikely as 1 and Very Likely as 5, with the three other answers in between. I'll take the average of the three components for respondents with all three answers and report how many responses are excluded.
+
+My main chart will compare the share who say they are likely or very likely to revisit across low, middle, and high health-score bands. I will define the bands before opening the charts and display the number of people in each. I'll look at the same chart by region as a check that the relationship doesn't come from one location. I would also show a small bar chart for walk-away frequency by band to give the team a separate view of where the experience may be weaker.
+
+If the high-score group consistently has stronger revisit intentions, I will treat that as evidence that my satisfaction measure is good at identifying customers who intend to return. I will then use the results to decide whether to put satisfaction on the team's dashboard as its main retention indicator. I intend to describe the patterns in the survey and leave any evaluation of a specific service change for a later project.

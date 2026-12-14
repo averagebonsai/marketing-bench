@@ -1,0 +1,9 @@
+# Proposal: Fixing stockouts where customers experience them
+
+In the case brief, managers are concerned that customers sometimes leave without buying. I want to find out whether this is mainly an availability problem and give the operations team a practical list of machines to fix. The survey has a `Reason_OutOfStock` field, so I will use it to identify the locations where missing products are most costly.
+
+First, I will use `RespondentID` to match survey answers to Food2Go’s machine sales logs. I expect the machine records to include a customer ID because purchases use digital payment. I will use that ID to find each respondent’s visits, including the visits where they left without buying, and match those visits to inventory and replenishment records. For each machine and product, I will calculate how often an item was unavailable when a customer tried to buy it, the number of walk-aways, and the estimated sales lost. I will compare regions and product categories to see whether a few machines account for most of the problem.
+
+I will then recommend different replenishment thresholds for the machines with the highest estimated losses. To check whether the recommendations work, I will compare sales and walk-away rates before and after the changes at those machines. I will also compare high-stockout and low-stockout machines to understand whether better availability leads to more purchases.
+
+The final dashboard will map the machines that need attention, show the products that should be restocked first, and estimate how much revenue could be recovered. This would give management a direct operational plan rather than only a general picture of customer sentiment. I will use the survey’s out-of-stock responses to validate the inventory findings and explain whether the stock problem is concentrated in a particular region or product category.

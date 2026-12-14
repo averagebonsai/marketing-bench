@@ -1,0 +1,9 @@
+# Where should Food2Go look first when customers walk away?
+
+I would start with the walk-away problem because a low rating alone doesn't tell management what to fix. My question is whether the survey points more toward keeping existing products available, improving the selection, or addressing price, and whether the same issue shows up across regions.
+
+On the first Tableau page I will use small bar charts for overall quality, variety, revisit likelihood, and walk-away frequency. I will show monthly lines for average quality and variety and for the shares who are likely or very likely to revisit and who often walk away. I'll include counts because some months may have fewer responses. A shift between survey months could reflect who answered, so I won't treat it as a change in the same customers.
+
+My second page will show grouped bars for quality and variety across the revisit and walk-away groups. Then I will make a dot plot showing the share citing each reason among respondents in the Sometimes or Often groups who have a valid response for that reason. I will label the denominator and keep the reasons separate because a respondent may select more than one. I'll compare the main reasons by region where counts are adequate and check category ratings for Meal Box, Light Food, and Beverage when quality or selection looks relevant. I will compare the emerging priorities with what respondents say they value, including fully stocked machines, quality, and variety.
+
+I will recommend a primary issue for management to investigate and a secondary one, using the reason shares, the rating comparisons, and whether the pattern is broad or concentrated. For example, if stockouts are frequently cited and stock availability is important to the same group, availability would be a candidate for a closer look. The survey cannot tell me which individual machine ran out or how much revenue a fix would recover.

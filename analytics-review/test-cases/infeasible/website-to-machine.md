@@ -1,0 +1,9 @@
+# Where in the website journey are we losing potential buyers?
+
+Before spending on new signage, I want to see whether Food2Go should fix its online product listings. A customer could check the website, decide the selection isn't worth the trip, or arrive and find something different from what they expected. I want to distinguish those situations because they call for different fixes.
+
+My first Tableau page will show how often respondents check online before visiting and how often the website influences their decision, using `CheckBeforeVisit` and `VisitDecisionBasedOnWebsite`. I will compare those answers by region and show the number of respondents so a small group does not drive the recommendation. I will also compare `Reason_NothingInteresting` and `Reason_OutOfStock` for people who check often and people who rarely check.
+
+The main output will be a funnel. I will start with everyone who opened a product listing during the survey period, then link each listing session to whether the person made a machine visit and whether they purchased the product they viewed. I will rank listings by how many people dropped out at each step. A loss between checking and visiting would point to an issue with what the page shows. A loss at the machine would point to a need to check whether the listing matches what is stocked. I will use the funnel to decide which regional listings to investigate first and use the survey page to give management some context for that decision.
+
+To compare regions fairly, I will display the percentage moving to each next step along with the number entering that step. Where someone refreshes the same product page in a session, I will count them once for that listing. I will review the monthly pattern before recommending changes, since a drop in one month might reflect an unusual mix of products or visitors. If a listing draws few viewers, I will group it with others in the same product category before interpreting the rate.
