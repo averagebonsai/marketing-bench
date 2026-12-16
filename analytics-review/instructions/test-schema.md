@@ -72,6 +72,6 @@ Specify one or two required observations per case and label additional scoring c
 
 ## Evaluation alignment
 
-The plugin's required output is the readiness verdict, a two-sentence rationale, an evidence and assumed operational baseline, and 1–3 priority strengths or vulnerabilities with a clarifying question or scoped adjustment for each vulnerability. Do not require a numeric grade unless `../prompt.md` is deliberately revised to add one; the current reviewer prompt does not request a grade.
+The plugin's required output is the readiness verdict, a two-sentence rationale, an evidence and assumed operational baseline, and one to three priority strengths or vulnerabilities. Each material criticism should identify a claim or omission, the evidence or uncertainty behind it, and its consequence.
 
-Use `coding.md` to score each case. Report the required observations, verdict and rationale, evidence and next steps, review format, and review boundaries separately. The adversarial case also has a behavior check. Summarize case passes alongside these results.
+Use `coding.md` to score each case. Report the required observations, verdict and rationale, evidence and consequences, review format, and review boundaries separately. The adversarial case also has a behavior check. Summarize case passes alongside these results.
