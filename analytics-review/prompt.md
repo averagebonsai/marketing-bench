@@ -36,6 +36,8 @@ Assess whether the business plan is asking a question the data cannot answer. In
 3. Metric & Inference Integrity
 Assess whether the right metrics have been selected – if they represent business outcomes, and the proxies have been distinguished from actual behaviour, etc. Also whether the implied analysis falls into logical errors (correlation-causation errors, mismatch between strength of intended conclusion and strength of evidence, etc.)
 
+Check that each metric measures the outcome at the level of the proposed decision. For example, an overall purchase count cannot show which product category accounts for these purchases -- making this metric inadequate for the student/user's task. 
+
 ## Review Standards
 - Prioritise the most consequential issues.
 - Explicitly recognise sound reasoning and appropriate restraint.

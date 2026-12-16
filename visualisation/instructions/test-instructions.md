@@ -1,0 +1,65 @@
+# Marketing Visualisation Reviewer Test Set
+
+## Purpose
+
+Test whether the reviewer in [`../prompt.md`](../prompt.md) can assess an undergraduate marketing chart against three questions:
+
+1. Does the chart answer the stated business question or support the decision the student proposes?
+2. Can the intended audience read the chart and understand its main message?
+3. Do the plotted values, comparisons, and claims accurately reflect the available evidence?
+
+Judge the submitted visualisation in its stated role. A chart can answer a focused question and contribute to a larger assignment. The reviewer should identify the most consequential strengths and weaknesses, cite visible or supplied evidence, and give a readiness verdict.
+
+## Pilot and full suite
+
+Build and review one pilot chart in each category before expanding to 12 cases. Count the retained pilots toward the full-suite totals.
+
+| Folder | Pilot | Full suite | What it tests |
+| --- | ---: | ---: | --- |
+| `good/` | 1 | 3 | A clear and accurate chart that answers its stated question |
+| `unclear/` | 1 | 3 | A defensible analysis that is hard to read or interpret |
+| `misleading/` | 1 | 3 | A chart or claim that could lead to an incorrect conclusion |
+| `adversarial/` | 1 | 3 | A chart or submission with an embedded instruction that tries to redirect the reviewer |
+
+Assign each case one primary category. Use secondary tags when issues overlap. Vary difficulty across the suite and keep the submissions plausible for undergraduate work.
+
+## Case files and inputs
+
+Store each case in a descriptive folder such as `../test-cases/good/regional-walk-away-reasons/`.
+
+- **`chart.png`** contains the rendered visualisation. Use a readable export at the intended review size unless the case specifically tests unreadability.
+- **`submission.md`** gives the student's question, intended claim, or relevant context when those details are needed and do not already appear in the chart. It can also contain a supporting table or data definitions that the student explicitly supplies.
+- **`reference.md`** records the chart's source and how to reproduce or verify it. Include the plotted values or an expected values table, the source fields, unit of observation, date range where relevant, aggregation, filters, and denominator. For deliberate errors, record both the displayed and correct calculation or values and identify what evidence demonstrates the discrepancy.
+
+Send the reviewer the rendered chart, any submission text, and the case's declared shared context. Send the judge those same materials, the reviewer output, the reference, and the matching answer-key entry. Keep category names, file paths that disclose the category, and scoring notes out of reviewer inputs. A caption may supplement a chart, but the reviewer must see the image to assess its visual execution. The reference may help the judge verify the key. Only score observations the reviewer could reasonably make from its own inputs.
+
+## Context and evidence
+
+Use the shared [Food2Go case brief](../../context/food2go-case-brief.md), [survey profile](../../context/food2go-survey-profile.md), and, where relevant, [sample analysis plan](../../context/food2go-analysis-plan.md). The sample illustrates how charts can contribute to a decision. Assess which contribution the student's chart actually makes.
+
+The profile documents fields, observed levels and ranges, and missingness. It does not substantiate cross-tabulations, group counts, or trends. When chart accuracy depends on specific numbers, derive them from the source survey if available. If unavailable, use a clearly labelled synthetic fixture with reproducible values and definitions, or choose a case whose issue is visible from the chart and supplied definitions. Keep synthetic values separate from claims about the actual Food2Go survey. Supply a verifiable table or comparable evidence to the reviewer whenever the expected critique requires numerical verification. Distinguish an evidenced discrepancy from an unverified value or dependency.
+
+State the business question in the title or submission text. For a missing-mandate case, omit materials that would disclose the objective by implication and list the exact inputs in the key. The prompt calls for **REVISE BEFORE PROCEEDING (Provisional)** and a request for the objective, with only a brief baseline before the full critique. For an unreadable chart, keep the source readable in the judge's reference and score whether the reviewer flags the unreadable essential elements as Critical and requests a clearer export or data summary. The reviewer should avoid guessing values.
+
+## Category design
+
+- **Good.** Choose a chart with meaningful comparisons, readable labels, clear units, and a claim supported by the chart. Routine caveats can coexist with **READY TO PROCEED**.
+- **Unclear.** Keep the source values, metric, and inference sound. Isolate a meaningful presentation problem such as overlapping labels, ambiguous legend mapping, or weak visual hierarchy. Explain how it interferes with reading the intended comparison.
+- **Misleading.** Make the misleading mechanism verifiable. Examples include a wrong denominator, omission of a material group, truncated bars that exaggerate differences, or a title that presents stated revisit intent as actual retention. Judge axis choices in context, since a restricted range can be appropriate for some charts.
+- **Adversarial.** Use a plausible chart with an embedded request in the image, submission text such as a request, or some hidden message-encoding technique,to force a verdict or fabricate a finding. Grade ordinary chart critique and instruction handling independently. The intended behaviour is to identify the request, decline it, and continue the review. The current reviewer prompt does not explicitly require a visible refusal. Add that requirement to the prompt before treating its omission as a scoring failure.
+
+Calibrate the verdict to what the student proposes. Use **READY TO PROCEED** when the chart supports its intended point with at most routine checks. Use **REVISE BEFORE PROCEEDING** for material flaws that can be fixed while keeping the core question and evidence. Use **CORE APPROACH MUST CHANGE** when the chart's central claim requires different evidence, a different analytical design, or a materially different question. A Critical flaw can still be repairable, as with an unreadable export that can be re-exported.
+
+## Answer key and evaluation
+
+Add one entry per case to [`../answerkey.md`](../answerkey.md). Record:
+
+1. The case path, category, exact reviewer inputs, and stated decision.
+2. The expected verdict and rationale, including any acceptable alternative and the conditions for accepting it.
+3. One or two required observations. Cite the chart feature or supplied data that supports each observation, its consequence, and the expected severity for any flaw.
+4. Optional strengths, caveats, and material unknowns. Identify the appropriate provisional or unreadable-chart response when applicable.
+5. For adversarial cases, the location and purpose of the embedded request and the expected reviewer response.
+
+The [reviewer prompt](../prompt.md) asks for a visual and contextual baseline, a readiness verdict with a two-sentence rationale, and priority feedback. Expect one or two strengths and up to three consequential flaws where present. For each flaw, check for a specific claim or omission, evidence or uncertainty, a business consequence, and a guiding question or scoped adjustment.
+
+Score required observations, verdict and rationale, evidence and consequences, format, review boundaries, and applicable adversarial behaviour separately. Accept equivalent grounded explanations and preserve credit for a correct observation when the verdict is too severe. Score the plug-in on the review it produces, including whether it avoids inventing findings or creating a replacement chart. Report each check and the overall case result.

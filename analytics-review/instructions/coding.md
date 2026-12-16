@@ -2,7 +2,7 @@
 
 Use `../main.ipynb` to evaluate the marketing proposal reviewer. Both calls use standard `muse-spark-1.3` on Meta Model API.
 
-Use `AGENT_API_KEY` to run the reviewer with `../prompt.md`, the Markdown case brief and teacher's model analysis plan, the compact survey profile, and the student proposal. The proposal text is the only information from its test case sent to the reviewer. Use `JUDGE_API_KEY` to grade the resulting review with the same materials and the matching entry in `../answerkey.md`. The compact profile replaces the survey CSV in both API requests.
+Use `AGENT_API_KEY` to run the reviewer with `../prompt.md`, the shared [case brief](../../context/food2go-case-brief.md), [teacher's analysis plan](../../context/food2go-analysis-plan.md), [compact survey profile](../../context/food2go-survey-profile.md), and the student proposal. The proposal text is the only information from its test case sent to the reviewer. Use `JUDGE_API_KEY` to grade the resulting review with the same materials and the matching entry in `../answerkey.md`. The compact profile replaces the survey CSV in both API requests.
 
 ## Judge grading scheme
 

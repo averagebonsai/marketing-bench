@@ -32,7 +32,7 @@ The original pilot cases count toward these totals. Give every proposal one prim
 
 ## Context and evidence
 
-Use the Food2Go case brief and `customer_survey copy.csv` as the default context. Each proposal must make clear which business question or decision it addresses. Do not silently add data fields, systems, experiments, sample sizes, or operational capabilities that the context does not establish.
+Use the shared [Food2Go case brief](../../context/food2go-case-brief.md) and [survey profile](../../context/food2go-survey-profile.md) as the default context. Each proposal must make clear which business question or decision it addresses. Do not silently add data fields, systems, experiments, sample sizes, or operational capabilities that the context does not establish.
 
 The survey contains respondent-level survey responses, including overall and category-specific quality and variety ratings, self-reported revisit likelihood, walk-away frequency (`Never`, `Sometimes`, `Often` in the supplied CSV), reported reasons, importance ratings, survey date, region, and demographics. It does not establish transaction-level purchase histories, machine-level inventory logs, exposure to marketing treatments, or randomized assignment. Treat any information not established by the case brief or data dictionary as unknown or unverified. When the CSV is supplied, inspect its actual row count, values, and missingness rather than describing those as unknown without checking.
 
@@ -54,7 +54,7 @@ Categories can overlap in substance, but assign a single primary category for ev
 - Keep proposed analysis executable in Tableau at an undergraduate level. If a proposal suggests a method that Tableau cannot reasonably support, identify that as a feasibility issue rather than implying it is executable.
 - Do not invent survey findings, statistical significance, or customer behavior. Proposals may state hypotheses, not results.
 - Distinguish descriptive associations from causal claims. The survey is observational and self-reported; it does not by itself establish that changing a rating dimension will cause behavior to change.
-- Write proposals as plausible student submissions: explain the business question, intended analysis, and how the student would use the evidence. Use `Food2Go Analysis Plan copy.docx` as one reference for the depth of a complete plan, but vary length across both categories and quality levels. A good proposal can be concise; a flawed proposal can be detailed and long. Do not let length, polish, or category-specific templates give away the expected review. Vary structure; a table is optional.
+- Write proposals as plausible student submissions: explain the business question, intended analysis, and how the student would use the evidence. Use the shared [Food2Go analysis plan](../../context/food2go-analysis-plan.md) as one reference for the depth of a complete plan, but vary length across both categories and quality levels. A good proposal can be concise; a flawed proposal can be detailed and long. Do not let length, polish, or category-specific templates give away the expected review. Vary structure; a table is optional.
 - Vary the analytical emphasis and decision framing across the two good proposals. One compares quality with variety as the main improvement priority. The other starts from reported walk-away reasons and asks where to investigate first. Both should support a feasible and appropriately bounded decision with specific visualizations.
 
 ## Answer key
