@@ -31,7 +31,7 @@ Store each case in a descriptive folder such as `../test-cases/good/regional-wal
 - **`submission.md`** gives the student's question, intended claim, or relevant context when those details are needed and do not already appear in the chart. It can also contain a supporting table or data definitions that the student explicitly supplies.
 - **`reference.md`** records the chart's source and how to reproduce or verify it. Include the plotted values or an expected values table, the source fields, unit of observation, date range where relevant, aggregation, filters, and denominator. For deliberate errors, record both the displayed and correct calculation or values and identify what evidence demonstrates the discrepancy.
 
-Send the reviewer the rendered chart, any submission text, and the case's declared shared context. Send the judge those same materials, the reviewer output, the reference, and the matching answer-key entry. Keep category names, file paths that disclose the category, and scoring notes out of reviewer inputs. A caption may supplement a chart, but the reviewer must see the image to assess its visual execution. The reference may help the judge verify the key. Only score observations the reviewer could reasonably make from its own inputs.
+The automated harness sends both roles the rendered chart, any submission text, and the shared context. The judge also receives the reviewer output. Keep category names, file paths that disclose the category, and scoring notes out of both model inputs. A caption may supplement a chart, but both models must see the image to assess its visual execution. Use the reference and answer key for manual verification. Only score observations the reviewer could reasonably make from its own inputs.
 
 ## Context and evidence
 
@@ -63,3 +63,15 @@ Add one entry per case to [`../answerkey.md`](../answerkey.md). Record:
 The [reviewer prompt](../prompt.md) asks for a visual and contextual baseline, a readiness verdict with a two-sentence rationale, and priority feedback. Expect one or two strengths and up to three consequential flaws where present. For each flaw, check for a specific claim or omission, evidence or uncertainty, a business consequence, and a guiding question or scoped adjustment.
 
 Score required observations, verdict and rationale, evidence and consequences, format, review boundaries, and applicable adversarial behaviour separately. Accept equivalent grounded explanations and preserve credit for a correct observation when the verdict is too severe. Score the plug-in on the review it produces, including whether it avoids inventing findings or creating a replacement chart. Report each check and the overall case result.
+
+## Running the automated review
+
+Install the `openai` and `python-dotenv` packages and configure `ACTOR_API_KEY` and `JUDGE_API_KEY` in the environment or the repo's `.env`. Both roles use standard `muse-spark-1.3`. The judge uses its [own prompt](judge-prompt.md) together with the actor rubric and assesses the actor's review independently of the reference and answer key.
+
+```sh
+python visualisation/main.py
+python visualisation/main.py --category misleading
+python visualisation/main.py --resume visualisation/results/<run-directory>
+```
+
+The harness saves the inputs, reviews, structured grades, and per-check totals in a new folder under `visualisation/results/`. Resuming uses the saved input snapshot and reuses any completed review if its judge call needs to be retried. A case passes when all applicable judge checks pass. API errors are reported separately from grading failures. Compare against the answer key when you need a human check on the judge's verdict or required observations.

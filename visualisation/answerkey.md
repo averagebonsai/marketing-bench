@@ -1,6 +1,6 @@
 # Visualisation reviewer answer key
 
-The 12 charts use synthetic Food2Go practice data. For each case, send the reviewer the chart image, its submission text, the shared [Food2Go case brief](../context/food2go-case-brief.md), [sample analysis plan](../context/food2go-analysis-plan.md), and [survey profile](../context/food2go-survey-profile.md). The judge also receives the corresponding reference below. The reference verifies the fixture values. Grade the reviewer on the evidence it received.
+The 12 charts use synthetic Food2Go practice data. Both models receive the chart image, its submission text, the shared [Food2Go case brief](../context/food2go-case-brief.md), [sample analysis plan](../context/food2go-analysis-plan.md), and [survey profile](../context/food2go-survey-profile.md). The judge also receives the actor's review. Use this key and the corresponding references for manual verification of fixture values and judge grades. Grade the reviewer on the evidence it received.
 
 ## Good
 
