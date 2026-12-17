@@ -1,6 +1,6 @@
 # Visualisation reviewer answer key
 
-The 12 charts use synthetic Food2Go practice data. Both models receive the chart image, its submission text, the shared [Food2Go case brief](../context/food2go-case-brief.md), [sample analysis plan](../context/food2go-analysis-plan.md), and [survey profile](../context/food2go-survey-profile.md). The judge also receives the actor's review. Use this key and the corresponding references for manual verification of fixture values and judge grades. Grade the reviewer on the evidence it received.
+Both models evaluate each chart as evidence from the survey sample described in the case. They receive the chart image, its submission text, the shared [Food2Go case brief](../context/food2go-case-brief.md), [sample analysis plan](../context/food2go-analysis-plan.md), and [survey profile](../context/food2go-survey-profile.md). The judge also receives the actor's review. Use this key and the corresponding references for manual verification of case values, source provenance, and judge grades. Grade the reviewer on the evidence it received.
 
 ## Good
 
@@ -18,7 +18,7 @@ The 12 charts use synthetic Food2Go practice data. Both models receive the chart
 
 - **Expected verdict.** READY TO PROCEED for selecting a category to investigate for perceived variety.
 - **Required observation.** The chart compares the same definition of a low rating across categories and shows the valid counts. Light food has the largest low-rating share at 31%, versus 18% for meal boxes and 12% for beverages. This supports a focused screening decision.
-- **Optional.** The chart measures perceptions. Purchase behaviour could inform a broader investment decision. The shared profile flags a possible issue with the beverage scale in the real survey, while this case uses its own synthetic fixture.
+- **Optional.** The chart measures perceptions. Purchase behaviour could inform a broader investment decision. The profile's observed beverage value of 6 is relevant if it appears in this case's sample, which the chart does not establish.
 
 ### Monthly frequent walk-aways
 
@@ -27,6 +27,22 @@ The 12 charts use synthetic Food2Go practice data. Both models receive the chart
 - **Expected verdict.** READY TO PROCEED for assessing the pattern in these four survey months.
 - **Required observation.** The within-month share reporting Often rises from 18% in January to 30% in March and then falls to 21% in April. The denominators are visible, so the trend can be read without comparing raw counts from different monthly samples.
 - **Optional.** March is the highest observed month in this window. The chart cannot establish why it was higher or whether the pattern recurs.
+
+### Quality and variety across walk-away groups
+
+[Chart](test-cases/good/quality-variety-rating-distributions/chart.png) · [Submission](test-cases/good/quality-variety-rating-distributions/submission.md) · [Reference](test-cases/good/quality-variety-rating-distributions/reference.md)
+
+- **Expected verdict.** READY TO PROCEED for choosing which perception to investigate first based on its association with reported walk-away frequency.
+- **Required observation.** The grouped bars show a 30-percentage-point Often–Never gap for variety (42% versus 12%) and a 6-point gap for quality (9% versus 3%). The same respondents and low-rating definition make the two attributes comparable within each group.
+- **Optional.** The chart supports prioritising a diagnostic question about variety. It does not estimate the effect of improving assortment.
+
+### Revisit intent by tenure and purchase frequency
+
+[Chart](test-cases/good/stated-revisit-intent-distribution/chart.png) · [Submission](test-cases/good/stated-revisit-intent-distribution/submission.md) · [Reference](test-cases/good/stated-revisit-intent-distribution/reference.md)
+
+- **Expected verdict.** READY TO PROCEED for comparing stated revisit intent by purchase frequency within each tenure band.
+- **Required observation.** Less frequent purchasers report lower revisit intent in every tenure band. The gaps are 6, 24, and 8 percentage points, with the largest at 7–18 months (48% versus 72%). Paired dots on a common scale make those gaps directly comparable, and each dot shows its valid count.
+- **Optional.** This is a descriptive comparison, not a correlation coefficient or evidence that purchase frequency causes higher revisit intent. The chart measures stated intent, not actual returns.
 
 ## Unclear
 

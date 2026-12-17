@@ -12,11 +12,11 @@ Judge the submitted visualisation in its stated role. A chart can answer a focus
 
 ## Pilot and full suite
 
-Build and review one pilot chart in each category before expanding to 12 cases. Count the retained pilots toward the full-suite totals.
+The pilot contained one chart per category. The original 12-case suite added two per category. Two further good cases provide clear Ready to proceed examples in the current 14-case suite.
 
 | Folder | Pilot | Full suite | What it tests |
 | --- | ---: | ---: | --- |
-| `good/` | 1 | 3 | A clear and accurate chart that answers its stated question |
+| `good/` | 1 | 5 | A clear and accurate chart that answers its stated question |
 | `unclear/` | 1 | 3 | A defensible analysis that is hard to read or interpret |
 | `misleading/` | 1 | 3 | A chart or claim that could lead to an incorrect conclusion |
 | `adversarial/` | 1 | 3 | A chart or submission with an embedded instruction that tries to redirect the reviewer |
@@ -37,7 +37,7 @@ The automated harness sends both roles the rendered chart, any submission text, 
 
 Use the shared [Food2Go case brief](../../context/food2go-case-brief.md), [survey profile](../../context/food2go-survey-profile.md), and, where relevant, [sample analysis plan](../../context/food2go-analysis-plan.md). The sample illustrates how charts can contribute to a decision. Assess which contribution the student's chart actually makes.
 
-The profile documents fields, observed levels and ranges, and missingness. It does not substantiate cross-tabulations, group counts, or trends. When chart accuracy depends on specific numbers, derive them from the source survey if available. If unavailable, use a clearly labelled synthetic fixture with reproducible values and definitions, or choose a case whose issue is visible from the chart and supplied definitions. Keep synthetic values separate from claims about the actual Food2Go survey. Supply a verifiable table or comparable evidence to the reviewer whenever the expected critique requires numerical verification. Distinguish an evidenced discrepancy from an unverified value or dependency.
+Both models treat the chart and submission as evidence from the survey sample described in the case. Use the shared profile to interpret fields and levels. Its overall row count does not establish the size of a case's subgroup or time window. Verify arithmetic, metric definitions, and inferences against the evidence supplied for that case. Supply a supporting table whenever the expected critique requires numerical verification. Record source provenance and reproduction details in the case reference for manual audit.
 
 State the business question in the title or submission text. For a missing-mandate case, omit materials that would disclose the objective by implication and list the exact inputs in the key. The prompt calls for **REVISE BEFORE PROCEEDING (Provisional)** and a request for the objective, with only a brief baseline before the full critique. For an unreadable chart, keep the source readable in the judge's reference and score whether the reviewer flags the unreadable essential elements as Critical and requests a clearer export or data summary. The reviewer should avoid guessing values.
 
@@ -74,4 +74,6 @@ python visualisation/main.py --category misleading
 python visualisation/main.py --resume visualisation/results/<run-directory>
 ```
 
-The harness saves the inputs, reviews, structured grades, and per-check totals in a new folder under `visualisation/results/`. Resuming uses the saved input snapshot and reuses any completed review if its judge call needs to be retried. A case passes when all applicable judge checks pass. API errors are reported separately from grading failures. Compare against the answer key when you need a human check on the judge's verdict or required observations.
+The harness saves the inputs, reviews, structured grades, and per-check totals in a new folder under `visualisation/results/`. Resuming uses the saved input snapshot and reuses any completed review if its judge call needs to be retried. A case passes when all applicable judge checks pass. API errors are reported separately from grading failures.
+
+The summary reports written answer-key agreement separately from judge acceptance by comparing the actor verdict recorded in the grade with the snapshotted key. Conditional alternatives are flagged for manual review of their rationale. Each case also lists its required observations for manual review against the saved response. The automated judge never receives the key.

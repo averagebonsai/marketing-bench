@@ -4,6 +4,7 @@ import argparse
 import base64
 import json
 import os
+import re
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
@@ -19,6 +20,13 @@ CONTEXT_FILES = {
     "sample_analysis_plan": "food2go-analysis-plan.md",
     "survey_profile": "food2go-survey-profile.md",
 }
+EVIDENCE_INSTRUCTIONS = (
+    "Treat the chart and submission as evidence from the survey sample described in "
+    "each case. Use the shared survey profile to interpret fields and levels. A case "
+    "can cover a smaller group or time window than the full survey. Evaluate whether "
+    "the supplied numbers and visualisation support the student's stated decision. "
+    "Check arithmetic, definitions, and the limits of the inference when they matter."
+)
 CHECKS = (
     "clarity_and_visual_execution",
     "business_decision_relevance",
@@ -105,6 +113,29 @@ def request(client, instructions, content, *, schema=None):
     return output
 
 
+def load_benchmark_key(path):
+    entries = {}
+    verdicts = sorted(VERDICTS, key=len, reverse=True)
+    for section in re.split(r"(?m)^### ", text(path))[1:]:
+        chart = re.search(r"\[Chart\]\(test-cases/([^\n)]+)/chart\.png\)", section)
+        verdict = re.search(r"(?m)^- \*\*Expected verdict\.\*\* (.+)$", section)
+        observations = re.search(r"(?m)^- \*\*Required observations?\.\*\* (.+)$", section)
+        if not (chart and verdict and observations):
+            raise ValueError("Each answer-key entry needs a chart link, verdict, and required observations.")
+        case = chart[1]
+        expected = next((value for value in verdicts if verdict[1].startswith(value)), None)
+        if expected is None or case in entries:
+            raise ValueError(f"Invalid or duplicate answer-key verdict for {case}.")
+        alternative = next((value for value in verdicts if f"Accept {value} " in verdict[1]), None)
+        entries[case] = {
+            "expected_verdict": expected,
+            "conditional_alternative": alternative,
+            "verdict_criteria": verdict[1],
+            "required_observations": observations[1],
+        }
+    return entries
+
+
 def create_run(categories):
     cases = [
         chart.parent.relative_to(ROOT / "test-cases").as_posix()
@@ -113,8 +144,15 @@ def create_run(categories):
     ]
     if not cases:
         raise ValueError("No chart.png files found in the selected categories.")
+    key_path = ROOT / "answerkey.md"
+    answer_key = load_benchmark_key(key_path)
+    missing_entries = sorted(set(cases) - answer_key.keys())
+    if missing_entries:
+        raise ValueError("Missing answer-key entries: " + ", ".join(missing_entries))
 
-    actor_prompt = text(ROOT / "prompt.md")
+    actor_prompt = text(ROOT / "prompt.md").rstrip() + (
+        "\n\n## Benchmark evidence\n" + EVIDENCE_INSTRUCTIONS + "\n"
+    )
     judge_role = text(ROOT / "instructions/judge-prompt.md")
     judge_prompt = (
         judge_role.rstrip()
@@ -131,6 +169,7 @@ def create_run(categories):
     (inputs / "context").mkdir(parents=True)
     write_text(inputs / "actor-prompt.md", actor_prompt)
     write_text(inputs / "judge-prompt.md", judge_prompt)
+    copyfile(key_path, inputs / "answerkey.md")
     for filename in CONTEXT_FILES.values():
         copyfile(ROOT.parent / "context" / filename, inputs / "context" / filename)
     for case in cases:
@@ -207,11 +246,36 @@ def summarize(run, results):
     check_totals = {
         name: dict.fromkeys(("pass", "fail", "not_applicable"), 0) for name in CHECKS
     }
+    key_path = run / "inputs/answerkey.md"
+    benchmark_key = load_benchmark_key(key_path) if key_path.is_file() else {}
+    benchmark_totals = dict.fromkeys(("match", "mismatch", "conditional_review", "ungraded"), 0)
+    cases = []
     for case, status in results.items():
+        record = {"case": case, "status": status}
+        cases.append(record)
+        actor_verdict = None
         if status in ("pass", "fail"):
-            checks = json.loads(text(run / case / "grade.json"))["checks"]
+            grade = json.loads(text(run / case / "grade.json"))
+            actor_verdict = grade["actor_verdict"]
             for name in CHECKS:
-                check_totals[name][checks[name]["status"]] += 1
+                check_totals[name][grade["checks"][name]["status"]] += 1
+        if case in benchmark_key:
+            entry = benchmark_key[case]
+            if actor_verdict is None:
+                agreement = "ungraded"
+            elif actor_verdict == entry["expected_verdict"]:
+                agreement = "match"
+            elif actor_verdict == entry["conditional_alternative"]:
+                agreement = "conditional_review"
+            else:
+                agreement = "mismatch"
+            benchmark_totals[agreement] += 1
+            record["benchmark"] = {
+                **entry,
+                "actor_verdict": actor_verdict,
+                "verdict_agreement": agreement,
+                "observations_status": "manual_review",
+            }
     totals = count(results.values())
     write_json(run / "summary.json", {
         "model": MODEL,
@@ -221,7 +285,8 @@ def summarize(run, results):
             for category in CATEGORIES
         },
         "by_check": check_totals,
-        "cases": [{"case": case, "status": status} for case, status in results.items()],
+        "benchmark_verdict_totals": benchmark_totals if benchmark_key else None,
+        "cases": cases,
     })
     return totals
 
