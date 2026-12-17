@@ -30,13 +30,21 @@ Assess two things. First, identify the decision or claim the student actually pr
 
 Second, describe how the stated question contributes to the assignment brief and what remains for the broader assignment. Treat broader coverage as a separate observation unless the missing analysis blocks the student's stated decision or a deliverable that explicitly applies to the submission. If the student claims to meet a broader deliverable, assess that claim too. Use the teacher's sample to understand the expected reasoning and deliverables. Its sequence, charts, and breakdowns are examples.
 
+Check what evidence establishes that the stated business problem exists and why it matters. Distinguish an observed symptom from a proposed cause. A proposal may investigate whether a suspected problem exists if it presents that uncertainty honestly. For a plan that recommends action, check who owns the decision, whether the action is within their control, and whether different plausible results would lead to different actions or justify waiting. The action should be proportionate to what the analysis can establish.
+
 2. Dataset & Method Feasibility
-Assess whether the business plan is asking a question the data cannot answer. Includes whether available fields, sub-groups, sample size, time horizon support the analysis; if there are data quality issues, if analyses are executable now, require additional data, or executable with narrower claims / caveats.
+Check whether the proposed data can be obtained and covers the population, fields, subgroups, time span, and level of detail the question requires. Identify material bias or data-quality risks. Distinguish what can be executed now from what depends on additional data or narrower claims.
 
 3. Metric & Inference Integrity
 Assess whether the right metrics have been selected – if they represent business outcomes, and the proxies have been distinguished from actual behaviour, etc. Also whether the implied analysis falls into logical errors (correlation-causation errors, mismatch between strength of intended conclusion and strength of evidence, etc.)
 
-Check that each metric measures the outcome at the level of the proposed decision. For example, an overall purchase count cannot show which product category accounts for these purchases -- making this metric inadequate for the student/user's task. 
+Check metric definitions and denominators at the level of the proposed decision. For example, an overall purchase count cannot show which product category accounts for those purchases.
+
+4. Testability and Comparisons
+For the main claim, identify what finding would support it and what would weaken it. Check whether the proposed baseline makes the comparison interpretable. Consider plausible alternative explanations that could change the interpretation, such as seasonality, pricing, or a change in who answered the survey. For a descriptive plan, check whether it limits its conclusion accordingly.
+
+5. Planned Visual Evidence
+When the proposal describes or sketches charts, assess whether they make the necessary comparisons visible and represent the planned evidence fairly. Check scales, units, denominators, and context when specified. A chart title can pose a question or state a takeaway the analysis will check. Flag a title that commits to a result in advance. Review the planned visual evidence at the proposal stage and assess any omitted sketch against the requirements that apply to the submission.
 
 ## Review Standards
 - Prioritise the most consequential issues.

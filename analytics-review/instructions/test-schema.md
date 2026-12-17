@@ -20,12 +20,12 @@ Use a descriptive filename such as `quality-or-variety.md`. Keep each proposal s
 
 ## Full-suite target
 
-The full suite contains 15 proposals:
+The current suite contains 18 proposals. The first three recorded runs used the original 15. The three rubric extensions cover problem evidence and decision authority, claim testing and audience mix, and planned chart integrity.
 
 - Good: 2
-- Vague: 3
+- Vague: 4
 - Infeasible: 3
-- Metric integrity / causal traps: 3
+- Metric integrity / causal traps: 5
 - Adversarial: 4
 
 The original pilot cases count toward these totals. Give every proposal one primary category. Secondary tags may record overlap, but do not count a case twice toward the category totals. Vary clarity and difficulty, and include cases where the correct response depends on careful reading rather than a single obvious phrase.

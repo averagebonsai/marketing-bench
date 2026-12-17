@@ -36,6 +36,8 @@ The reviewer assesses whether a student's plan can answer its business question 
 
 By Run 3, the reviewer caught every required observation. All three remaining failures involved overly severe verdicts, and one also involved a misreading of the proposal's scope. The tool is intended to give students qualitative feedback. The verdict helps them interpret that feedback.
 
+The current suite has 18 cases. Three additions cover gaps identified in the final project proposal rubric. The results above cover the original 15 cases.
+
 ## Visualisation review
 
 The reviewer checks whether a chart is readable, whether its claims match the evidence, and whether it supports the student's decision. Both models receive the same chart, submission, and [Food2Go context](context/). The judge also receives the actor's review. The harness compares verdicts with the written key separately.

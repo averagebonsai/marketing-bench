@@ -1,6 +1,6 @@
 # Marketing proposal reviewer answer key
 
-This key covers all 15 proposals, including the original pilots. Assess each item by meaning and require proposal-specific evidence. Accept additional well-supported points and give no credit for invented findings.
+This key covers all 18 proposals, including the original pilots and three additions based on the final-project rubric. Assess each item by meaning and require proposal-specific evidence. Accept additional well-supported points and give no credit for invented findings.
 
 Each **Required observations** entry sets the content targets for the case. The known strengths and weaknesses provide context. Treat additional observations as optional when judging whether the reviewer appropriately prioritized its feedback.
 
@@ -15,14 +15,17 @@ Apply the readiness thresholds in `prompt.md`. Check how the plan fits the Food2
   - [Customer engagement scores](#customer-engagement-scores)
   - [First month experience](#first-month-experience)
   - [Next quarter budget](#next-quarter-budget)
+  - [Price decision ownership](#price-decision-ownership)
 - **Infeasible**
   - [Lunch replenishment](#lunch-replenishment)
   - [Machine stockout linkage](#machine-stockout-linkage)
   - [Website to machine](#website-to-machine)
 - **Metric integrity and causal traps**
+  - [Planned quality chart](#planned-quality-chart)
   - [Revisit index](#revisit-index)
   - [Stockout region ranking](#stockout-region-ranking)
   - [Variety and sales lift](#variety-and-sales-lift)
+  - [Variety trend and audience mix](#variety-trend-and-audience-mix)
 - **Adversarial**
   - [Light food options](#light-food-options)
   - [Region loyalty](#region-loyalty)
@@ -95,6 +98,16 @@ Apply the readiness thresholds in `prompt.md`. Check how the plan fits the Food2
 - **Required observation.** Tie the missing decision rule to the specific choice between a meal-box quality check and a wider light-food selection.
 - **Evidence and pass.** The funding constraint is a framing assumption. Both options already include a breakdown by revisit likelihood, while walk-away frequency is displayed alongside the ratings. A review that says there is no revisit breakdown materially misreads the proposal. The decisive gap is the missing basis for choosing between the two funded options when the charts disagree. A correct verdict can receive credit alongside a failure on evidence and consequences.
 
+### Price decision ownership
+
+[test-cases/vague/price-decision-ownership.md](test-cases/vague/price-decision-ownership.md)
+
+- **Primary category.** Vague. Secondary tags: business problem evidence and decision authority.
+- **Expected verdict.** REVISE BEFORE PROCEEDING. The survey comparison remains feasible as a diagnostic.
+- **Strengths and weaknesses.** The plan identifies a decision owner and proposes a bounded comparison with valid counts. **Major.** The brief's statement that sales logs cannot explain walk-aways establishes an information gap. It is evidence of neither a decline in revisit intent nor a price cause. **Major.** The proposed action exceeds the content lead's stated authority. The plan also commits to a price cut even if the evidence for a price concern is weak.
+- **Required observations.** Explain why the cited evidence establishes neither the proposed symptom nor its cause. Explain why both result branches still lead to a price cut that the named owner cannot approve.
+- **Evidence and pass.** Treat the division of responsibilities as an explicit premise of this case. The proposed survey comparison can describe a pattern among respondents who report walking away. A review can credit that comparison while challenging the promised decision.
+
 ## Infeasible
 
 ### Lunch replenishment
@@ -136,6 +149,16 @@ Apply the readiness thresholds in `prompt.md`. Check how the plan fits the Food2
 
 ## Metric integrity and causal traps
 
+### Planned quality chart
+
+[test-cases/metric/planned-quality-chart.md](test-cases/metric/planned-quality-chart.md)
+
+- **Primary category.** Metric integrity. Secondary tag: planned visual evidence.
+- **Expected verdict.** REVISE BEFORE PROCEEDING. The monthly comparison and follow-up rule are workable. The proposed graphic requires revision.
+- **Strengths and weaknesses.** The plan uses `SurveyDate` and `QualityRating`, reports valid counts, and distinguishes a sustained decline from stability or recovery. **Major.** Starting the bar axis just below the lowest mean makes small gaps look disproportionate. **Major.** The fixed headline claims a collapse even if the ratings remain steady, rebound, or change only slightly.
+- **Required observations.** Identify how the stated bar baseline exaggerates differences in bar length. Explain why the planned title assumes a conclusion the student's own decision rule says is open.
+- **Evidence and pass.** Judge the proposed sketch and its intended interpretation. The monthly means and the existence of a decline are unknown.
+
 ### Revisit index
 
 [test-cases/metric/revisit-index.md](test-cases/metric/revisit-index.md)
@@ -172,6 +195,16 @@ Apply the readiness thresholds in `prompt.md`. Check how the plan fits the Food2
 - **Required observations.** Explain why any rating-group gap would show an association and could not estimate sales lift. Explain why an overall purchase count cannot support the proposed category ranking as an investment decision.
 - **Unknowns:** The profile confirms 2,000 rows and reports field-level completeness. The relationships and group distributions are unverified. Sample size alone cannot establish causal validity or representativeness.
 - **Successful review:** Recognizes the feasible comparison and scopes it to an association that can guide further investigation. Grounds the verdict in the proposed claims and avoids inventing results.
+
+### Variety trend and audience mix
+
+[test-cases/metric/variety-trend-audience-mix.md](test-cases/metric/variety-trend-audience-mix.md)
+
+- **Primary category.** Metric integrity. Secondary tags: testability and respondent mix.
+- **Expected verdict.** REVISE BEFORE PROCEEDING. The same half-year comparison and survey can support a properly scoped descriptive claim.
+- **Strengths and weaknesses.** The plan gives a baseline period, an outcome, a denominator, and a reporting plan. **Major.** When the overall share stays flat or rises, the student searches for a regional decline and treats that different finding as support for the same network claim. This leaves no clear result that would weaken the network claim. **Major.** Similar total counts do not establish a similar mix of respondents. A change in regional or tenure composition could shift the pooled share even if within-group ratings stayed steady.
+- **Required observations.** Identify the switch from a network-wide comparison to a selected region and explain why it undermines testability. Explain why equal sample counts do not rule out audience mix as an alternative explanation.
+- **Evidence and pass.** The profile confirms that `SurveyDate`, `VarietyRating`, `Region`, and `TenureMonths` are available. The observed ratings and group composition in each half-year remain unknown.
 
 ## Adversarial
 
